@@ -11,8 +11,7 @@ jobs:
         shell: sh
         run: |
           echo "hello world"
-    needs:
-      - approval
+    needs: approval
   approval:
     with:
       instructions: ""
@@ -21,6 +20,7 @@ jobs:
       notifyAllEligibleUsers: false
     timeout-minutes: 4320
     delegates: cloudbees-io/manual-approval/custom-job.yml@v1
+    needs: job1
   job2:
     steps:
       - run: |-
@@ -29,3 +29,9 @@ jobs:
           exit -1
         uses: docker://golang:1.20.3-alpine3.17
         name: hello
+    needs: job1
+  job1:
+    steps:
+      - run: echo "hi"
+        uses: docker://golang:1.20.3-alpine3.17
+        shell: sh
